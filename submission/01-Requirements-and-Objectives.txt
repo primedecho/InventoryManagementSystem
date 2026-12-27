@@ -1,0 +1,50 @@
+Inventory Management System
+Requirements and Objectives
+
+Project overview
+
+Inventory Management System is a beginner-level C# console application that helps a small shop keep track of products during a single program session. The user works from a numbered text menu in the terminal. Each product is stored with an automatically assigned ID, a unique name, a price, and a stock quantity. The program keeps every product in memory while it is running. When the program exits, that inventory is discarded.
+
+The application is a standard .NET console program. It uses only the .NET base class libraries. It does not use a database, file storage, or extra NuGet packages. The project is intended to practise core C# skills, including console input and output, variables and data types, methods, collections, conditions, loops, and basic validation.
+
+Functional requirements
+
+The application must allow a user to manage products from the console.
+
+Each product must store an ID, a name, a price, and a stock quantity. The ID is assigned by the program when the product is added. The name must be non-empty text, and product names must be unique without regard to letter case. The price must be a decimal amount greater than zero. The stock quantity must be a whole number that is zero or greater.
+
+The user must be able to add a product by entering a name, a price, and a starting stock quantity. The program must reject a missing name, an invalid or non-positive price, a negative quantity, and a duplicate name. When a product is added successfully, the program must confirm the new product name and ID.
+
+The user must be able to view all products currently in the inventory. The display must include each product ID, name, price, and stock quantity. If the inventory is empty, the program must say so clearly.
+
+The user must be able to sell units of an existing product by entering the product ID and a quantity. The program must reduce the stock quantity by the number sold. The program must refuse a sale when the inventory is empty, the product ID is invalid or does not exist, the quantity is invalid, or there is not enough stock. A refused sale must leave the stock unchanged.
+
+The user must be able to restock an existing product by entering the product ID and a quantity. The program must increase the stock quantity by the number restocked. The program must refuse a restock when the inventory is empty, the product ID is invalid or does not exist, or the quantity is invalid. The program must also refuse a restock that would exceed the maximum whole-number stock value.
+
+The user must be able to remove a product by entering its ID. The program must refuse removal when the inventory is empty or the product ID is invalid or does not exist. After a product is removed, its name may be used again for a new product.
+
+The program must present a menu with options to add a product, view all products, sell a product, restock a product, remove a product, and exit. After each operation, the user must be able to choose another action without restarting the program. Invalid menu choices and invalid numeric input must produce a clear message instead of crashing the program. Successful operations must be confirmed with a short message.
+
+All products must be kept in an in-memory list for the lifetime of the running program. Sell, restock, and remove operations look up a product by ID. Add uses the product name to prevent duplicates.
+
+Non-functional requirements
+
+The application must remain simple and readable. It should use clear methods and names rather than extra architectural layers, frameworks, or design patterns that are unnecessary for a first console project.
+
+The menu, prompts, and messages must be easy to follow in a console window. Invalid input must not crash the program. The application must keep running until the user chooses to exit or console input ends.
+
+Stock quantity must stay consistent after products are added, sold, restocked, or removed. Stock must never become negative.
+
+The expected number of products is small, so in-memory storage is sufficient. The program must build and run as a standard .NET console application. The source code should remain organised so that later work can extend it without rewriting the whole program.
+
+The project must use the .NET SDK and standard libraries only. It must not add a database, an ORM, a web framework, or third-party packages. The application is a local learning project and does not require user accounts, encryption, or network access.
+
+Project objectives
+
+The first objective is to deliver a working console inventory tool that supports adding, viewing, selling, restocking, and removing products.
+
+The second objective is to practise C# fundamentals in a complete small program, including methods, loops, if-else statements, and a switch statement.
+
+The third objective is to keep the first version focused so that each feature can be understood, exercised from the terminal, and explained.
+
+The fourth objective is to document the requirements, design, and source code clearly enough for a beginner to follow the completed project.
