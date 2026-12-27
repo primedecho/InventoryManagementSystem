@@ -8,7 +8,14 @@ Console.WriteLine("Track products in memory for this session.");
 while (running)
 {
     DisplayMenu();
-    string choice = ReadMenuChoice();
+    string? choice = ReadMenuChoice();
+
+    if (choice == null)
+    {
+        running = false;
+        Console.WriteLine("Input ended. Goodbye.");
+        break;
+    }
 
     switch (choice)
     {
@@ -50,10 +57,15 @@ void DisplayMenu()
     Console.Write("Choose an option: ");
 }
 
-string ReadMenuChoice()
+string? ReadMenuChoice()
 {
     string? input = Console.ReadLine();
-    return input?.Trim() ?? string.Empty;
+    if (input == null)
+    {
+        return null;
+    }
+
+    return input.Trim();
 }
 
 void AddProduct()
@@ -61,7 +73,12 @@ void AddProduct()
     Console.WriteLine();
     Console.WriteLine("Add a product");
 
-    string name = ReadNonEmptyName();
+    string? name = ReadNonEmptyName();
+    if (name == null)
+    {
+        return;
+    }
+
     Product? existingProduct = FindProductByName(name);
 
     if (existingProduct != null)
@@ -71,10 +88,19 @@ void AddProduct()
     }
     else
     {
-        decimal price = ReadPrice();
-        int quantity = ReadQuantity("Enter starting stock quantity: ", allowZero: true);
+        decimal? price = ReadPrice();
+        if (price == null)
+        {
+            return;
+        }
 
-        Product product = new Product(nextProductId, name, price, quantity);
+        int? quantity = ReadQuantity("Enter starting stock quantity: ", allowZero: true);
+        if (quantity == null)
+        {
+            return;
+        }
+
+        Product product = new Product(nextProductId, name, price.Value, quantity.Value);
         products.Add(product);
         nextProductId++;
 
@@ -113,18 +139,22 @@ void SellProduct()
     }
     else
     {
-        int quantity = ReadQuantity("Enter quantity to sell: ", allowZero: false);
+        int? quantity = ReadQuantity("Enter quantity to sell: ", allowZero: false);
+        if (quantity == null)
+        {
+            return;
+        }
 
-        if (quantity > product.StockQuantity)
+        if (quantity.Value > product.StockQuantity)
         {
             Console.WriteLine(
                 $"Not enough stock. '{product.Name}' has {product.StockQuantity} unit(s) available.");
         }
         else
         {
-            product.StockQuantity -= quantity;
+            product.StockQuantity -= quantity.Value;
             Console.WriteLine(
-                $"Sold {quantity} unit(s) of '{product.Name}'. Remaining stock: {product.StockQuantity}.");
+                $"Sold {quantity.Value} unit(s) of '{product.Name}'. Remaining stock: {product.StockQuantity}.");
         }
     }
 }
@@ -141,10 +171,22 @@ void RestockProduct()
     }
     else
     {
-        int quantity = ReadQuantity("Enter quantity to restock: ", allowZero: false);
-        product.StockQuantity += quantity;
-        Console.WriteLine(
-            $"Restocked '{product.Name}' by {quantity} unit(s). Current stock: {product.StockQuantity}.");
+        int? quantity = ReadQuantity("Enter quantity to restock: ", allowZero: false);
+        if (quantity == null)
+        {
+            return;
+        }
+
+        if (quantity.Value > int.MaxValue - product.StockQuantity)
+        {
+            Console.WriteLine("Restock would exceed the maximum stock quantity.");
+        }
+        else
+        {
+            product.StockQuantity += quantity.Value;
+            Console.WriteLine(
+                $"Restocked '{product.Name}' by {quantity.Value} unit(s). Current stock: {product.StockQuantity}.");
+        }
     }
 }
 
@@ -173,12 +215,17 @@ Product? ReadExistingProduct()
         return null;
     }
 
-    int id = ReadProductId();
-    Product? product = FindProductById(id);
+    int? id = ReadProductId();
+    if (id == null)
+    {
+        return null;
+    }
+
+    Product? product = FindProductById(id.Value);
 
     if (product == null)
     {
-        Console.WriteLine($"No product found with ID {id}.");
+        Console.WriteLine($"No product found with ID {id.Value}.");
         return null;
     }
     else
@@ -213,13 +260,20 @@ Product? FindProductByName(string name)
     return null;
 }
 
-string ReadNonEmptyName()
+string? ReadNonEmptyName()
 {
     while (true)
     {
         Console.Write("Enter product name: ");
         string? input = Console.ReadLine();
-        string name = input?.Trim() ?? string.Empty;
+        if (input == null)
+        {
+            running = false;
+            Console.WriteLine("Input ended.");
+            return null;
+        }
+
+        string name = input.Trim();
 
         if (string.IsNullOrWhiteSpace(name))
         {
@@ -232,12 +286,18 @@ string ReadNonEmptyName()
     }
 }
 
-decimal ReadPrice()
+decimal? ReadPrice()
 {
     while (true)
     {
         Console.Write("Enter price: ");
         string? input = Console.ReadLine();
+        if (input == null)
+        {
+            running = false;
+            Console.WriteLine("Input ended.");
+            return null;
+        }
 
         if (!decimal.TryParse(input, out decimal price))
         {
@@ -254,12 +314,18 @@ decimal ReadPrice()
     }
 }
 
-int ReadQuantity(string prompt, bool allowZero)
+int? ReadQuantity(string prompt, bool allowZero)
 {
     while (true)
     {
         Console.Write(prompt);
         string? input = Console.ReadLine();
+        if (input == null)
+        {
+            running = false;
+            Console.WriteLine("Input ended.");
+            return null;
+        }
 
         if (!int.TryParse(input, out int quantity))
         {
@@ -280,12 +346,18 @@ int ReadQuantity(string prompt, bool allowZero)
     }
 }
 
-int ReadProductId()
+int? ReadProductId()
 {
     while (true)
     {
         Console.Write("Enter product ID: ");
         string? input = Console.ReadLine();
+        if (input == null)
+        {
+            running = false;
+            Console.WriteLine("Input ended.");
+            return null;
+        }
 
         if (!int.TryParse(input, out int id))
         {

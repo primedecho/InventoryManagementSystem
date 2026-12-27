@@ -35,3 +35,4 @@ Inventory data is not saved after the program exits.
 
 - [Requirements](docs/Requirements.md)
 - [Design](docs/Design.md)
+- [Testing](docs/Testing.md)
