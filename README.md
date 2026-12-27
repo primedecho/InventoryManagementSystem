@@ -2,7 +2,7 @@
 
 A C# .NET console application for inventory management, built for the Foundations of Coding Full-Stack Coursera course.
 
-This repository currently contains the initial project scaffold. Application functionality will be added in later stages.
+The program keeps products in memory for the current session. Each product has an ID, name, price, and stock quantity. From the console menu you can add, view, sell, restock, and remove products.
 
 ## Requirements
 
@@ -19,3 +19,19 @@ dotnet build
 ```bash
 dotnet run
 ```
+
+## Menu
+
+1. Add product
+2. View all products
+3. Sell product
+4. Restock product
+5. Remove product
+6. Exit
+
+Inventory data is not saved after the program exits.
+
+## Documentation
+
+- [Requirements](docs/Requirements.md)
+- [Design](docs/Design.md)
